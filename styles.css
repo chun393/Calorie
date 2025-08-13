@@ -1,0 +1,656 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 头部样式 */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.header .subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+/* 主要内容区域 */
+.main-content {
+    flex: 1;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    margin-bottom: 30px;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    outline: none;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+    color: white;
+    width: 100%;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 1.1rem;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #667eea;
+    color: #667eea;
+}
+
+.btn-outline:hover {
+    background: #667eea;
+    color: white;
+}
+
+.btn-share {
+    background: linear-gradient(45deg, #fa709a, #fee140);
+    color: white;
+    width: 100%;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    transition: all 0.3s ease;
+}
+
+.btn-close:hover {
+    background: #ff4757;
+    color: white;
+}
+
+/* 上传区域样式 */
+.upload-area {
+    border: 3px dashed #ddd;
+    border-radius: 15px;
+    padding: 40px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    border-color: #667eea;
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.upload-area.dragover {
+    border-color: #667eea;
+    background: rgba(102, 126, 234, 0.1);
+    transform: scale(1.02);
+}
+
+.upload-icon {
+    font-size: 4rem;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.upload-area:hover .upload-icon {
+    color: #667eea;
+}
+
+.upload-area h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.upload-area p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.upload-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* 预览区域样式 */
+.preview-section {
+    text-align: center;
+}
+
+.image-preview {
+    position: relative;
+    display: inline-flex;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    background: #f8f9fa;
+    min-height: 200px;
+    min-width: 200px;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 400px;
+    width: auto;
+    height: auto;
+    display: none;
+    border-radius: 15px;
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+}
+
+.image-preview img.loaded {
+    display: block;
+    opacity: 1;
+}
+
+.image-preview::before {
+    content: '图片加载中...';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #666;
+    font-size: 1rem;
+    z-index: 1;
+}
+
+.image-preview.has-image::before {
+    display: none;
+}
+
+/* 加载状态样式 */
+.loading-section {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.loading-spinner {
+    margin-bottom: 30px;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-section h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.loading-section p {
+    color: #666;
+}
+
+/* 结果展示样式 */
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.result-header h2 {
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.original-image {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.original-image img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.calorie-summary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.total-calories h3 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.calorie-number {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.calorie-unit {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+/* 食材列表样式 */
+.ingredients-list {
+    margin-bottom: 30px;
+}
+
+.ingredient-item {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.ingredient-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.ingredient-info h4 {
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.ingredient-info p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.ingredient-calories {
+    text-align: right;
+}
+
+.ingredient-calories .calories {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.ingredient-calories .unit {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* 简洁格式的食材显示样式 */
+.ingredient-simple {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.ingredient-name {
+    font-weight: 500;
+    color: #333;
+    font-size: 1rem;
+}
+
+.ingredient-calories-text {
+    font-weight: bold;
+    color: #667eea;
+    font-size: 1rem;
+}
+
+/* 营养建议样式 */
+.nutrition-advice {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.nutrition-advice h3 {
+    color: #333;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.advice-content {
+    line-height: 1.8;
+    color: #555;
+}
+
+.advice-content ul {
+    padding-left: 20px;
+}
+
+.advice-content li {
+    margin-bottom: 8px;
+}
+
+/* 友好建议样式 */
+.friendly-advice {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.friendly-advice p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.friendly-advice strong {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.friendly-advice ul {
+    margin: 8px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.friendly-advice li {
+    margin: 6px 0;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 3px solid #e9ecef;
+    font-size: 14px;
+}
+
+.friendly-advice li:contains('✅') {
+    background: #d4edda;
+    border-left-color: #28a745;
+    color: #155724;
+}
+
+.friendly-advice li:contains('⚠️') {
+    background: #fff3cd;
+    border-left-color: #ffc107;
+    color: #856404;
+}
+
+/* 错误提示样式 */
+.error-section {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.error-content {
+    color: #e74c3c;
+}
+
+.error-content i {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.error-content h3 {
+    margin-bottom: 15px;
+}
+
+.error-content p {
+    margin-bottom: 30px;
+    color: #666;
+}
+
+/* 使用说明样式 */
+.instructions {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.instructions h3 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.instruction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.instruction-item {
+    text-align: center;
+}
+
+.instruction-item i {
+    font-size: 2.5rem;
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.instruction-item h4 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.instruction-item p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* 页脚样式 */
+.footer {
+    text-align: center;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .main-content {
+        padding: 20px;
+    }
+    
+    .upload-area {
+        padding: 30px 15px;
+    }
+    
+    .upload-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .upload-buttons .btn {
+        width: 200px;
+        justify-content: center;
+    }
+    
+    .result-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .ingredient-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .ingredient-calories {
+        text-align: center;
+    }
+    
+    .calorie-number {
+        font-size: 2.5rem;
+    }
+    
+    .instruction-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .main-content {
+        padding: 15px;
+    }
+    
+    .upload-area {
+        padding: 20px 10px;
+    }
+    
+    .calorie-summary {
+        padding: 20px;
+    }
+    
+    .calorie-number {
+        font-size: 2rem;
+    }
+}
+
+/* 动画效果 */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-up {
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 隐藏滚动条但保持功能 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.5);
+}

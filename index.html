@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食物卡路里识别助手</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1><i class="fas fa-utensils"></i> 食物卡路里识别助手</h1>
+            <p class="subtitle">上传食物图片，AI智能分析卡路里和营养成分</p>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 上传区域 -->
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>上传食物图片</h3>
+                    <p>点击选择图片或拖拽图片到此处</p>
+                    <div class="upload-buttons">
+                        <button class="btn btn-primary" id="selectImageBtn">
+                            <i class="fas fa-image"></i> 选择图片
+                        </button>
+                        <button class="btn btn-secondary" id="cameraBtn">
+                            <i class="fas fa-camera"></i> 拍照
+                        </button>
+                    </div>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display: none;">
+                </div>
+
+                <!-- 图片预览区域 -->
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <div class="image-preview">
+                        <img id="previewImage" src="" alt="预览图片">
+                        <button class="btn-close" id="removeImageBtn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <button class="btn btn-success btn-analyze" id="analyzeBtn">
+                        <i class="fas fa-search"></i> 开始分析
+                    </button>
+                </div>
+            </div>
+
+            <!-- 加载状态 -->
+            <div class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+                <h3>AI正在分析中...</h3>
+                <p>请稍候，正在识别食物并计算卡路里</p>
+            </div>
+
+            <!-- 结果展示区域 -->
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="result-header">
+                    <h2><i class="fas fa-chart-pie"></i> 分析结果</h2>
+                    <button class="btn btn-outline" id="newAnalysisBtn">
+                        <i class="fas fa-plus"></i> 新的分析
+                    </button>
+                </div>
+
+                <!-- 原图显示 -->
+                <div class="original-image">
+                    <img id="resultImage" src="" alt="分析图片">
+                </div>
+
+                <!-- 卡路里清单 -->
+                <div class="calorie-summary">
+                    <div class="total-calories">
+                        <h3>总卡路里</h3>
+                        <span class="calorie-number" id="totalCalories">0</span>
+                        <span class="calorie-unit">kcal</span>
+                    </div>
+                </div>
+
+                <!-- 食材详情 -->
+                <div class="ingredients-list" id="ingredientsList">
+                    <!-- 动态生成食材列表 -->
+                </div>
+
+                <!-- 营养建议 -->
+                <div class="nutrition-advice" id="nutritionAdvice">
+                    <h3><i class="fas fa-lightbulb"></i> 营养建议</h3>
+                    <div class="advice-content" id="adviceContent">
+                        <!-- 动态生成建议内容 -->
+                    </div>
+                </div>
+
+                <!-- 分享按钮 -->
+                <div class="share-section">
+                    <button class="btn btn-share" id="shareBtn">
+                        <i class="fas fa-share-alt"></i> 分享结果
+                    </button>
+                </div>
+            </div>
+
+            <!-- 错误提示 -->
+            <div class="error-section" id="errorSection" style="display: none;">
+                <div class="error-content">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>分析失败</h3>
+                    <p id="errorMessage">请稍后重试或更换图片</p>
+                    <button class="btn btn-primary" id="retryBtn">
+                        <i class="fas fa-redo"></i> 重新尝试
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 使用说明 -->
+        <section class="instructions">
+            <h3><i class="fas fa-info-circle"></i> 使用说明</h3>
+            <div class="instruction-grid">
+                <div class="instruction-item">
+                    <i class="fas fa-upload"></i>
+                    <h4>1. 上传图片</h4>
+                    <p>选择或拍摄清晰的食物图片</p>
+                </div>
+                <div class="instruction-item">
+                    <i class="fas fa-robot"></i>
+                    <h4>2. AI分析</h4>
+                    <p>智能识别食材并计算卡路里</p>
+                </div>
+                <div class="instruction-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <h4>3. 查看结果</h4>
+                    <p>获取详细的营养分析和建议</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2024 食物卡路里识别助手 - 基于AI的智能营养分析</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
